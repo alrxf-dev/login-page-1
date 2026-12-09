@@ -71,15 +71,15 @@ export default function Certificate() {
 
   return (
     <div className="desk">
-      <Head><title>Certificate — LOGIN-PAGE-1</title></Head>
+      <Head><title>Sertifikat Prestasi — SMANDA NUSANTARA</title></Head>
 
       <div className="console">
         <span className="screw tl" /><span className="screw tr" /><span className="screw bl" /><span className="screw br" />
 
         <div className="plaque">
-          <div className="plaque-top">CERTIFICATE ISSUING DEVICE</div>
-          <h1>AWARD DESK</h1>
-          <div className="plaque-bottom">LEVEL ONE · SQL INJECTION</div>
+          <div className="plaque-top">SMANDA NUSANTARA · E-CERTIFICATE</div>
+          <h1>SERTIFIKAT PRESTASI</h1>
+          <div className="plaque-bottom">SQL INJECTION — LEVEL ONE</div>
         </div>
 
         <label className="lbl">RECIPIENT NAME</label>
