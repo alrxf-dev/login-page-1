@@ -2,7 +2,7 @@
   "name": "login-page-1",
   "version": "1.0.0",
   "private": true,
-  "engines": {
-    "node": "26.x"
-  }
+  "engines": { "node": "26.x" },
+  "scripts": { "build": "next build" },
+  "dependencies": { "next": "16.5.1", "react": "19.2.0", "react-dom": "19.2.0" }
 }
