@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sertifikat Level 1 — LOGIN-PAGE-1</title>
+<style>
+body{margin:0;min-height:100vh;background:linear-gradient(135deg,#1e1b4b,#0f172a);padding:24px;font-family:system-ui,sans-serif;color:#e2e8f0;display:grid;place-items:start center}
+.card{background:rgba(15,23,42,.9);border:1px solid #334155;border-radius:20px;padding:28px;max-width:900px;width:100%}
+.badge{background:#f59e0b22;color:#fbbf24;border:1px solid #f59e0b55;border-radius:999px;padding:6px 14px;font-size:12px;display:inline-block;margin-bottom:10px}
+h1{margin:0 0 6px;font-size:26px}.sub{color:#94a3b8;font-size:14px;margin-bottom:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1;min-width:240px;padding:12px;border-radius:10px;border:1px solid #475569;background:#0f172a;color:#e2e8f0;font-size:15px}
+.btn{padding:12px 22px;border-radius:10px;border:0;background:linear-gradient(90deg,#6366f1,#8b5cf6);color:#fff;font-weight:700;cursor:pointer}
+.dl{margin-top:14px;padding:12px 22px;border-radius:10px;border:0;background:#059669;color:#fff;font-weight:700;cursor:pointer;width:100%}
+.preview{margin-top:20px;border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.footer{font-size:13px;margin-top:18px}a{color:#818cf8}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="badge">🏆 GENERATOR SERTIFIKAT</div>
+  <h1>SQL Injection — Level 1</h1>
+  <p class="sub">Tulis namamu, langsung jadi sertifikat SVG bisa diunduh.</p>
+  <div class="row">
+    <input id="name" placeholder="Nama lengkap (mis. MH Alif Rezky)">
+    <button class="btn" onclick="gen()">Buat Sertifikat</button>
+  </div>
+  <div id="out"></div>
+  <p class="footer"><a href="/">← kembali ke lab</a></p>
+</div>
+<script>
+function certSvg(name, dateStr) {
+  const n = name.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const id = "LVL1-SQLI-" + Date.now().toString(36).toUpperCase();
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="790" viewBox="0 0 1120 790">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e1b4b"/><stop offset="55%" stop-color="#312e81"/><stop offset="100%" stop-color="#1e1b4b"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fde68a"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#d97706"/></linearGradient>
+    <linearGradient id="ribbon" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#6366f1"/></linearGradient>
+    <filter id="glow"><feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000" flood-opacity="0.45"/></filter>
+  </defs>
+  <rect width="1120" height="790" rx="24" fill="url(#bg)"/>
+  <rect x="26" y="26" width="1068" height="738" rx="16" fill="none" stroke="url(#gold)" stroke-width="3"/>
+  <rect x="40" y="40" width="1040" height="710" rx="12" fill="none" stroke="#818cf8" stroke-opacity="0.35" stroke-width="1"/>
+  <g filter="url(#glow)">
+    <circle cx="560" cy="150" r="58" fill="url(#ribbon)"/>
+    <path d="M536 190 L536 252 L560 232 L584 252 L584 190 Z" fill="#4c1d95"/>
+    <text x="560" y="168" text-anchor="middle" font-size="52" fill="#fff" font-family="Georgia, serif">⚔️</text>
+  </g>
+  <text x="560" y="262" text-anchor="middle" font-family="Georgia, serif" font-size="46" fill="url(#gold)" letter-spacing="6">CERTIFICATE</text>
+  <text x="560" y="298" text-anchor="middle" font-family="system-ui" font-size="15" fill="#c7d2fe" letter-spacing="3">OF ACHIEVEMENT — ALRECT SECURITY ACADEMY</text>
+  <text x="560" y="366" text-anchor="middle" font-family="system-ui" font-size="16" fill="#a5b4fc">Dengan bangga diberikan kepada</text>
+  <text x="560" y="432" text-anchor="middle" font-family="Georgia, serif" font-size="54" font-weight="bold" fill="#ffffff">${n}</text>
+  <line x1="330" y1="456" x2="790" y2="456" stroke="url(#gold)" stroke-width="2"/>
+  <text x="560" y="506" text-anchor="middle" font-family="system-ui" font-size="22" fill="#e0e7ff" font-weight="bold">🛡️ SQL Injection — Level 1 Injection</text>
+  <text x="560" y="540" text-anchor="middle" font-family="system-ui" font-size="14" fill="#c7d2fe">telah menyelesaikan edukasi keamanan aplikasi web: mengidentifikasi &amp; mengeksploitasi</text>
+  <text x="560" y="560" text-anchor="middle" font-family="system-ui" font-size="14" fill="#c7d2fe">kerentanan SQL Injection pada autentikasi, serta memahami mitigasinya (prepared statements).</text>
+  <g font-family="system-ui" font-size="13" fill="#94a3b8">
+    <text x="200" y="690" text-anchor="middle">Tanggal</text>
+    <text x="200" y="714" text-anchor="middle" fill="#e2e8f0" font-weight="bold">${dateStr}</text>
+    <line x1="120" y1="668" x2="280" y2="668" stroke="#64748b"/>
+    <text x="920" y="690" text-anchor="middle">Diterbitkan oleh</text>
+    <text x="920" y="714" text-anchor="middle" fill="url(#gold)" font-weight="bold" font-size="15">ALRECT BUG HUNTER</text>
+    <text x="920" y="736" text-anchor="middle" fill="#818cf8" font-size="12">Credit by Alrect (MH Alif Rezky)</text>
+    <line x1="840" y1="668" x2="1000" y2="668" stroke="#64748b"/>
+  </g>
+  <text x="560" y="756" text-anchor="middle" font-family="monospace" font-size="11" fill="#475569">ID: ${id}</text>
+</svg>`;
+}
+let cur = null;
+async function gen() {
+  const name = document.getElementById("name").value.trim();
+  if (!name) return;
+  const d = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+  cur = certSvg(name, d);
+  out.innerHTML = `<div class="preview">${cur}</div><button class="dl" onclick="download()">⬇️ Unduh SVG</button>`;
+  fetch("/api/admin", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "addCert", name, key: "ADMIN-LAB-KEY" }) }).catch(() => {});
+}
+function download() {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([cur], { type: "image/svg+xml" }));
+  a.download = "sertifikat-sqli-level1-" + document.getElementById("name").value.trim().replace(/\s+/g, "-").toLowerCase() + ".svg";
+  a.click();
+}
+document.getElementById("name").addEventListener("keydown", e => e.key === "Enter" && gen());
+</script>
+</body>
+</html>

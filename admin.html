@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin — LOGIN-PAGE-1</title>
+<style>
+body{margin:0;min-height:100vh;background:linear-gradient(135deg,#0f172a,#1e1b4b);padding:24px;font-family:system-ui,sans-serif;color:#e2e8f0;display:grid;place-items:start center}
+.card{background:rgba(15,23,42,.9);border:1px solid #334155;border-radius:20px;padding:28px;max-width:640px;width:100%}
+.badge{background:#7c3aed22;color:#c4b5fd;border:1px solid #7c3aed55;border-radius:999px;padding:6px 14px;font-size:12px;display:inline-block;margin-bottom:10px}
+h1{margin:0 0 16px;font-size:24px}h2{font-size:16px;margin:22px 0 8px;color:#a5b4fc}
+input{padding:8px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#e2e8f0;font-size:13px}
+#key{width:100%;padding:12px;margin-bottom:10px;border-radius:10px;font-size:15px}
+.btn{width:100%;padding:12px;border-radius:10px;border:0;background:#7c3aed;color:#fff;font-weight:700;cursor:pointer}
+.b2{padding:8px 14px;border-radius:8px;border:0;background:#059669;color:#fff;cursor:pointer}
+.reset{padding:8px 14px;border-radius:8px;border:0;background:#b45309;color:#fff;cursor:pointer}
+.del{padding:4px 10px;border-radius:6px;border:1px solid #ef444466;background:transparent;color:#f87171;font-size:11px;cursor:pointer}
+#msg{margin-top:10px;font-size:13px;color:#a5b4fc}
+.row{display:flex;justify-content:space-between;align-items:center;background:#0f172a;border-radius:8px;padding:8px 12px;margin-bottom:6px;font-size:14px}
+.grid{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#log{background:#020617;border-radius:10px;padding:12px;max-height:260px;overflow-y:auto}
+.lr{font-size:11px;margin-bottom:8px;word-break:break-all}.lc{color:#7dd3fc;display:block}
+.note{font-size:13px;color:#94a3b8}.footer{font-size:13px;margin-top:20px}a{color:#818cf8}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="badge">👑 ADMIN PANEL</div>
+  <h1>LOGIN-PAGE-1 Admin</h1>
+  <input id="key" type="password" placeholder="Admin Key (FLAG admin)">
+  <button class="btn" onclick="call('stats')">Masuk</button>
+  <div id="msg"></div>
+  <div id="panel"></div>
+  <p class="footer"><a href="/">← kembali ke login</a></p>
+</div>
+<script>
+let data = null;
+async function call(action, extra = {}) {
+  const r = await fetch("/api/admin", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ action, key: key.value }, extra)) });
+  const j = await r.json();
+  if (j.error) { msg.textContent = "⚠️ " + j.error; return; }
+  msg.textContent = "✅ OK";
+  if (j.users) { data = j; render(); }
+}
+function render() {
+  panel.innerHTML = `
+    <h2>👤 Users (${data.users.length})</h2>
+    ${data.users.map(u => `<div class="row"><span><b>@${u.username}</b> — ${u.name} ${u.isAdmin ? "👑" : ""}</span><button class="del" onclick="call('delUser',{username:'${u.username}'})">hapus</button></div>`).join("")}
+    <h2>➕ Tambah User</h2>
+    <div class="grid">
+      <input id="nu" placeholder="username"><input id="np" placeholder="password"><input id="nn" placeholder="nama">
+      <label style="font-size:13px;color:#94a3b8"><input type="checkbox" id="na"> admin</label>
+      <button class="b2" onclick="call('addUser',{username:nu.value,password:np.value,name:nn.value,isAdmin:na.checked})">tambah</button>
+      <button class="reset" onclick="call('reset')">♻️ reset lab</button>
+    </div>
+    <h2>📜 Query Log (terbaru)</h2>
+    <div id="log">${data.log.map(l => `<div class="lr"><span style="color:${l.success ? "#22c55e" : "#ef4444"}">${l.time}</span><code class="lc">${l.query.replace(/</g, "&lt;")}</code><b>${l.success ? "→ " + l.result : "→ 0 rows"}</b></div>`).join("")}</div>
+    <p class="note">🏆 Sertifikat diklaim: <b>${data.certs}</b></p>`;
+}
+</script>
+</body>
+</html>

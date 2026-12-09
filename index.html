@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOGIN-PAGE-1 — SQL Injection Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#0f172a,#1e293b 50%,#312e81);font-family:system-ui,sans-serif;color:#e2e8f0;padding:16px}
+.card{background:rgba(15,23,42,.85);border:1px solid #334155;border-radius:20px;padding:32px;max-width:480px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.badge{background:#f59e0b22;color:#fbbf24;border:1px solid #f59e0b55;border-radius:999px;padding:6px 14px;font-size:12px;display:inline-block;margin-bottom:14px}
+h1{margin:0 0 6px;font-size:28px}.sub{color:#94a3b8;font-size:14px;margin-bottom:20px}
+input{width:100%;padding:12px 14px;margin-bottom:12px;border-radius:10px;border:1px solid #475569;background:#0f172a;color:#e2e8f0;font-size:15px}
+button{width:100%;padding:12px;border-radius:10px;border:0;background:linear-gradient(90deg,#6366f1,#8b5cf6);color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+.res{border-radius:12px;padding:14px;margin-top:14px;font-size:14px}.ok{background:#052e16;border:1px solid #22c55e66}.err{background:#450a0a;border:1px solid #ef444466}
+.keybox{margin-top:10px;background:#0f172a;border-radius:8px;padding:10px;font-size:13px}.q{margin-top:10px;background:#020617;border-radius:8px;padding:10px;font-size:12px;word-break:break-all;color:#7dd3fc}
+details{margin-top:18px;background:#0f172a;border-radius:12px;padding:12px}summary{cursor:pointer;color:#818cf8;font-weight:600}
+.plrow{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}.plcode{background:#1e1b4b;padding:4px 8px;border-radius:6px;font-size:12px;color:#c7d2fe}.pldesc{font-size:12px;color:#94a3b8;flex:1}
+.plbtn{width:auto;background:#312e81;color:#c7d2fe;border:0;border-radius:6px;padding:4px 10px;font-size:11px;cursor:pointer}
+.note{font-size:12px;color:#94a3b8;margin-top:14px;line-height:1.5}.footer{font-size:11px;color:#64748b;margin-top:16px;text-align:center}
+a{color:#818cf8}code{font-family:monospace}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="badge">🧪 EDUCATIONAL LAB — sengaja vulnerable</div>
+  <h1>🔐 LOGIN-PAGE-1</h1>
+  <p class="sub">SQL Injection Level 1 — coba tembus login ini dengan payload SQL klasik.</p>
+  <form id="f">
+    <input id="u" placeholder="Username">
+    <input id="p" type="password" placeholder="Password">
+    <button>Login</button>
+  </form>
+  <div id="res"></div>
+  <details>
+    <summary>📖 Pelajari payload SQL Injection (Level 1)</summary>
+    <div id="pls"></div>
+    <p class="note">💡 Injection terjadi karena input langsung ditempel ke string query tanpa <b>prepared statement</b>. Cara fix: parameterized query, ORM, input validation, least-privilege DB user.</p>
+  </details>
+  <p class="footer">⚠️ 100% simulasi aman — tidak ada database asli. Untuk edukasi keamanan saja.</p>
+</div>
+<script>
+const PAYLOADS = [
+  ["' OR '1'='1' --", "Login sebagai user pertama (admin)"],
+  ["admin' --", "Login tanpa password (comment)"],
+  ["' OR 1=1 --", "Always-true condition"],
+  ["x' OR username='guru' --", "Pilih user tertentu"],
+];
+document.getElementById("pls").innerHTML = PAYLOADS.map(([pl, d]) =>
+  `<div class="plrow"><code class="plcode">${pl.replace(/</g, "&lt;")}</code><span class="pldesc">${d}</span><button type="button" class="plbtn" data-pl="${pl.replace(/"/g, "&quot;")}">isi otomatis</button></div>`
+).join("");
+document.getElementById("pls").addEventListener("click", e => {
+  if (e.target.dataset.pl) { document.getElementById("u").value = e.target.dataset.pl; document.getElementById("p").value = e.target.dataset.pl; }
+});
+document.getElementById("f").addEventListener("submit", async e => {
+  e.preventDefault();
+  const r = await fetch("/api/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ username: u.value, password: p.value }) });
+  const j = await r.json();
+  const box = document.getElementById("res");
+  if (j.success) {
+    box.className = "res ok";
+    box.innerHTML = `🎉 <b>LOGIN BERHASIL!</b> Selamat datang, <b>${j.user.name}</b> (@${j.user.username}) ${j.user.isAdmin ? "👑 ADMIN" : ""}
+      ${j.user.isAdmin ? `<div class="keybox">🔑 Admin Key: <code>ADMIN-LAB-KEY</code> → <a href="/admin.html">buka panel admin</a></div>` : ""}
+      <div class="keybox">🏆 Flag: <code>${j.flag}</code> — <a href="/certificate.html">klaim sertifikat Level 1</a></div>
+      <div class="q">Query dieksekusi:<br><code>${j.query.replace(/</g, "&lt;")}</code></div>`;
+  } else {
+    box.className = "res err";
+    box.innerHTML = `❌ ${j.message}<div class="q">Query dieksekusi:<br><code>${j.query.replace(/</g, "&lt;")}</code></div>`;
+  }
+});
+</script>
+</body>
+</html>
